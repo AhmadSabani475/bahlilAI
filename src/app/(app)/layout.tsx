@@ -26,9 +26,9 @@ const AppLayout: FC<AppLayoutProps> = ({ children }) => {
   const pathname = usePathname();
 
   const navItems = [
-    { href: '/chat', icon: <Bot />, label: 'Chat', tooltip: 'Chat with AI' },
-    { href: '/events', icon: <Newspaper />, label: 'Current Events', tooltip: 'Summarize Events' },
-    { href: '/bookmarks', icon: <Bookmark />, label: 'Bookmarks', tooltip: 'Saved Information' },
+    { href: '/chat', icon: <Bot />, label: 'Obrolan', tooltip: 'Mengobrol dengan AI' },
+    { href: '/events', icon: <Newspaper />, label: 'Peristiwa Terkini', tooltip: 'Rangkum Peristiwa' },
+    { href: '/bookmarks', icon: <Bookmark />, label: 'Markah', tooltip: 'Informasi Tersimpan' },
   ];
 
   return (

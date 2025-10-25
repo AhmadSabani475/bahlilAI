@@ -35,7 +35,7 @@ export default function EventsPage() {
       setSummary(result.summary);
     } catch (err) {
       console.error('Error summarizing events:', err);
-      setError('Failed to generate summary. Please try again.');
+      setError('Gagal membuat ringkasan. Silakan coba lagi.');
     } finally {
       setIsLoading(false);
     }
@@ -45,9 +45,9 @@ export default function EventsPage() {
     <div className="p-4 sm:p-6 max-w-4xl mx-auto w-full">
       <Card>
         <CardHeader>
-          <CardTitle>Current Events Summarizer</CardTitle>
+          <CardTitle>Perangkum Peristiwa Terkini</CardTitle>
           <CardDescription>
-            Enter a topic or question about current events in Indonesia to get a concise summary.
+            Masukkan topik atau pertanyaan tentang peristiwa terkini di Indonesia untuk mendapatkan ringkasan singkat.
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSummarize}>
@@ -55,14 +55,14 @@ export default function EventsPage() {
             <Textarea
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="e.g., 'What are the latest infrastructure projects in Jakarta?'"
+              placeholder="cth., 'Apa saja proyek infrastruktur terbaru di Jakarta?'"
               rows={4}
               disabled={isLoading}
             />
           </CardContent>
           <CardFooter>
             <Button type="submit" disabled={isLoading || !query.trim()}>
-              {isLoading ? 'Generating...' : 'Generate Summary'}
+              {isLoading ? 'Membuat...' : 'Buat Ringkasan'}
             </Button>
           </CardFooter>
         </form>
@@ -70,7 +70,7 @@ export default function EventsPage() {
 
       {error && (
          <Alert variant="destructive" className="mt-6">
-            <AlertTitle>Error</AlertTitle>
+            <AlertTitle>Kesalahan</AlertTitle>
             <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
@@ -91,7 +91,7 @@ export default function EventsPage() {
       {summary && !isLoading && (
         <Card className="mt-6">
           <CardHeader>
-            <CardTitle>Summary</CardTitle>
+            <CardTitle>Ringkasan</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-foreground">{summary}</p>

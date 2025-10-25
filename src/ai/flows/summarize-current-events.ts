@@ -1,10 +1,10 @@
 'use server';
 /**
- * @fileOverview An AI agent that summarizes current events in Indonesia.
+ * @fileOverview Agen AI yang merangkum peristiwa terkini di Indonesia.
  *
- * - summarizeCurrentEvents - A function that provides concise summaries of current events in Indonesia.
- * - SummarizeCurrentEventsInput - The input type for the summarizeCurrentEvents function.
- * - SummarizeCurrentEventsOutput - The return type for the summarizeCurrentEvents function.
+ * - summarizeCurrentEvents - Fungsi yang menyediakan ringkasan singkat peristiwa terkini di Indonesia.
+ * - SummarizeCurrentEventsInput - Tipe masukan untuk fungsi summarizeCurrentEvents.
+ * - SummarizeCurrentEventsOutput - Tipe kembalian untuk fungsi summarizeCurrentEvents.
  */
 
 import {ai} from '@/ai/genkit';
@@ -13,14 +13,14 @@ import {z} from 'genkit';
 const SummarizeCurrentEventsInputSchema = z.object({
   query: z
     .string()
-    .describe("The user's query about current events in Indonesia."),
+    .describe("Permintaan pengguna tentang peristiwa terkini di Indonesia."),
 });
 export type SummarizeCurrentEventsInput = z.infer<typeof SummarizeCurrentEventsInputSchema>;
 
 const SummarizeCurrentEventsOutputSchema = z.object({
   summary: z
     .string()
-    .describe('A concise summary of current events in Indonesia.'),
+    .describe('Ringkasan singkat peristiwa terkini di Indonesia.'),
 });
 export type SummarizeCurrentEventsOutput = z.infer<typeof SummarizeCurrentEventsOutputSchema>;
 
@@ -34,11 +34,11 @@ const prompt = ai.definePrompt({
   name: 'summarizeCurrentEventsPrompt',
   input: {schema: SummarizeCurrentEventsInputSchema},
   output: {schema: SummarizeCurrentEventsOutputSchema},
-  prompt: `You are an AI assistant providing summaries of current events in Indonesia.
+  prompt: `Anda adalah asisten AI yang menyediakan ringkasan peristiwa terkini di Indonesia.
 
-  User Query: {{{query}}}
+  Permintaan Pengguna: {{{query}}}
 
-  Provide a concise and informative summary of the current events related to the user's query. Prioritize relevance and reliability in your summary.`,
+  Berikan ringkasan yang singkat dan informatif tentang peristiwa terkini yang terkait dengan permintaan pengguna. Prioritaskan relevansi dan keandalan dalam ringkasan Anda.`,
 });
 
 const summarizeCurrentEventsFlow = ai.defineFlow(

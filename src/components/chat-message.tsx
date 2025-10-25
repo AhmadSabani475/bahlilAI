@@ -57,7 +57,7 @@ export function ChatMessage({ message, isBookmarked, onToggleBookmark }: ChatMes
                   isBookmarked && 'fill-accent text-accent'
                 )}
               />
-              <span className="sr-only">Bookmark</span>
+              <span className="sr-only">Markah</span>
             </Button>
           )}
       </div>

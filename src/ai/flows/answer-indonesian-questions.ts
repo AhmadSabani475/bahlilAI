@@ -1,25 +1,25 @@
 'use server';
 
 /**
- * @fileOverview A flow that answers questions about Indonesia in natural language.
+ * @fileOverview Alur yang menjawab pertanyaan tentang Indonesia dalam bahasa alami.
  *
- * - answerIndonesianQuestions - A function that handles answering questions about Indonesia.
- * - AnswerIndonesianQuestionsInput - The input type for the answerIndonesianQuestions function.
- * - AnswerIndonesianQuestionsOutput - The return type for the answerIndonesianQuestions function.
+ * - answerIndonesianQuestions - Fungsi yang menangani jawaban atas pertanyaan tentang Indonesia.
+ * - AnswerIndonesianQuestionsInput - Tipe masukan untuk fungsi answerIndonesianQuestions.
+ * - AnswerIndonesianQuestionsOutput - Tipe kembalian untuk fungsi answerIndonesianQuestions.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AnswerIndonesianQuestionsInputSchema = z.object({
-  question: z.string().describe('The question about Indonesia.'),
+  question: z.string().describe('Pertanyaan tentang Indonesia.'),
 });
 export type AnswerIndonesianQuestionsInput = z.infer<
   typeof AnswerIndonesianQuestionsInputSchema
 >;
 
 const AnswerIndonesianQuestionsOutputSchema = z.object({
-  answer: z.string().describe('The answer to the question about Indonesia.'),
+  answer: z.string().describe('Jawaban atas pertanyaan tentang Indonesia.'),
 });
 export type AnswerIndonesianQuestionsOutput = z.infer<
   typeof AnswerIndonesianQuestionsOutputSchema
@@ -35,11 +35,11 @@ const prompt = ai.definePrompt({
   name: 'answerIndonesianQuestionsPrompt',
   input: {schema: AnswerIndonesianQuestionsInputSchema},
   output: {schema: AnswerIndonesianQuestionsOutputSchema},
-  prompt: `You are an AI chatbot named Bahlil AI, offering up-to-date information about Indonesia.
+  prompt: `Anda adalah AI chatbot bernama Bahlil AI, yang menawarkan informasi terkini tentang Indonesia.
 
-  Answer the following question about Indonesia:
+  Jawab pertanyaan berikut tentang Indonesia:
 
-  Question: {{{question}}}`,
+  Pertanyaan: {{{question}}}`,
 });
 
 const answerIndonesianQuestionsFlow = ai.defineFlow(

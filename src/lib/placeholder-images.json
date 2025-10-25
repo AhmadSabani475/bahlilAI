@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "bot-avatar",
-      "description": "Bahlil AI chatbot avatar",
+      "description": "Avatar chatbot Bahlil AI",
       "imageUrl": "https://images.unsplash.com/photo-1710125762858-f5bc7b8bed0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyb2JvdCUyMGZhY2V8ZW58MHx8fHwxNzYxMzE5NDIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "robot face"
+      "imageHint": "wajah robot"
     }
   ]
 }

@@ -53,7 +53,7 @@ export default function ChatPage() {
       const errorMessage: Message = {
         id: crypto.randomUUID(),
         role: 'assistant',
-        content: 'Sorry, I encountered an error. Please try again.',
+        content: 'Maaf, terjadi kesalahan. Silakan coba lagi.',
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
@@ -75,8 +75,8 @@ export default function ChatPage() {
                       <Bot className="w-12 h-12" />
                   </AvatarFallback>
               </Avatar>
-              <h2 className="text-2xl font-semibold">Welcome to Bahlil AI</h2>
-              <p className="mt-2">Ask me anything about Indonesia!</p>
+              <h2 className="text-2xl font-semibold">Selamat Datang di Bahlil AI</h2>
+              <p className="mt-2">Tanyakan apa saja tentang Indonesia!</p>
             </div>
           )}
           {messages.map((message) => (
@@ -97,7 +97,7 @@ export default function ChatPage() {
               </Avatar>
               <div className="flex items-center space-x-2 pt-2">
                  <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                 <span className="text-sm text-muted-foreground">Bahlil AI is thinking...</span>
+                 <span className="text-sm text-muted-foreground">Bahlil AI sedang berpikir...</span>
               </div>
             </div>
           )}
@@ -112,7 +112,7 @@ export default function ChatPage() {
           <Input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask a question about Indonesia..."
+            placeholder="Ajukan pertanyaan tentang Indonesia..."
             className="pr-12 h-12 text-base"
             disabled={isLoading}
           />
@@ -123,7 +123,7 @@ export default function ChatPage() {
             disabled={isLoading || !input.trim()}
           >
             <Send className="h-5 w-5" />
-            <span className="sr-only">Send</span>
+            <span className="sr-only">Kirim</span>
           </Button>
         </form>
       </div>

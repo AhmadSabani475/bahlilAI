@@ -33,9 +33,9 @@ export default function BookmarksPage() {
       {bookmarks.length === 0 ? (
         <Alert className="mt-10">
             <Bookmark className="h-4 w-4" />
-            <AlertTitle>No Bookmarks Yet</AlertTitle>
+            <AlertTitle>Belum Ada Markah</AlertTitle>
             <AlertDescription>
-            You can bookmark important messages from the AI in the chat. They will appear here for easy access.
+            Anda dapat menandai pesan penting dari AI di obrolan. Pesan tersebut akan muncul di sini untuk akses mudah.
             </AlertDescription>
         </Alert>
       ) : (
@@ -45,7 +45,7 @@ export default function BookmarksPage() {
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium flex items-center gap-2">
                     <Bot className="h-4 w-4 text-primary" />
-                    <span>AI Response</span>
+                    <span>Respon AI</span>
                 </CardTitle>
                 <Button
                   variant="ghost"
@@ -54,7 +54,7 @@ export default function BookmarksPage() {
                   className="h-8 w-8"
                 >
                   <Trash2 className="h-4 w-4 text-destructive" />
-                  <span className="sr-only">Remove Bookmark</span>
+                  <span className="sr-only">Hapus Markah</span>
                 </Button>
               </CardHeader>
               <CardContent>
