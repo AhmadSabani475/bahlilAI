@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bot, Newspaper, Bookmark, PanelLeft } from 'lucide-react';
+import { Bot, Newspaper, Bookmark, PanelLeft, History } from 'lucide-react';
 import type { FC, ReactNode } from 'react';
 
 import {
@@ -27,6 +27,7 @@ const AppLayout: FC<AppLayoutProps> = ({ children }) => {
 
   const navItems = [
     { href: '/chat', icon: <Bot />, label: 'Obrolan', tooltip: 'Mengobrol dengan AI' },
+    { href: '/history', icon: <History />, label: 'Riwayat', tooltip: 'Riwayat Obrolan' },
     { href: '/events', icon: <Newspaper />, label: 'Peristiwa Terkini', tooltip: 'Rangkum Peristiwa' },
     { href: '/bookmarks', icon: <Bookmark />, label: 'Markah', tooltip: 'Informasi Tersimpan' },
   ];
@@ -53,7 +54,7 @@ const AppLayout: FC<AppLayoutProps> = ({ children }) => {
               <SidebarMenuItem key={item.href}>
                 <Link href={item.href} legacyBehavior passHref>
                   <SidebarMenuButton
-                    isActive={pathname === item.href}
+                    isActive={pathname === item.href || (item.href === '/history' && pathname.startsWith('/history'))}
                     tooltip={{ children: item.tooltip }}
                     className="justify-start"
                   >
@@ -71,7 +72,7 @@ const AppLayout: FC<AppLayoutProps> = ({ children }) => {
          <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
           <SidebarTrigger className="md:hidden" />
           <div className="flex-1">
-             <h1 className="font-semibold text-lg">{navItems.find(item => item.href === pathname)?.label}</h1>
+             <h1 className="font-semibold text-lg">{navItems.find(item => pathname.startsWith(item.href))?.label}</h1>
           </div>
         </header>
         <main className="flex-1 flex flex-col overflow-hidden">
